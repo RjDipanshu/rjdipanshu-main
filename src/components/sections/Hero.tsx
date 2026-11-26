@@ -1,12 +1,8 @@
-import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { personalInfo } from "@/data/portfolio";
 import profilePhoto from "@/assets/profile-photo.jpeg";
-import { KineticText } from "@/components/KineticText";
-
-const NeuralSphere = lazy(() => import("@/components/NeuralSphere").then(m => ({ default: m.NeuralSphere })));
 
 export const Hero = () => {
   return (
@@ -40,25 +36,6 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
           {/* Left: Content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
-            {/* Profile Photo - Mobile */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1, type: "spring", stiffness: 100 }}
-              className="lg:hidden relative mb-8 flex justify-center"
-            >
-              <div className="relative inline-block">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary via-primary/50 to-primary blur-xl opacity-40 animate-pulse" />
-                <div className="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-r from-primary via-primary/60 to-primary/40">
-                  <img
-                    src={profilePhoto}
-                    alt={`${personalInfo.name} - Profile Photo`}
-                    className="w-full h-full rounded-full object-cover border-4 border-background"
-                  />
-                </div>
-              </div>
-            </motion.div>
-
             {/* Status badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -149,20 +126,35 @@ export const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right: 3D Sphere */}
+          {/* Right: Profile Photo (Mobile, Tablet & Desktop) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="order-1 lg:order-2 h-[400px] lg:h-[600px] relative"
+            transition={{ delay: 0.25, type: "spring", stiffness: 90 }}
+            className="order-1 lg:order-2 flex items-center justify-center relative"
           >
-            <Suspense fallback={
-              <div className="w-full h-full flex items-center justify-center">
-                <div className="w-32 h-32 rounded-full bg-primary/20 blur-xl animate-pulse" />
-              </div>
-            }>
-              <NeuralSphere />
-            </Suspense>
+            <div className="relative inline-flex items-center justify-center">
+              {/* Outer ambient glow */}
+              <motion.div
+                className="absolute -inset-4 rounded-full bg-gradient-to-tr from-primary/40 via-primary/20 to-[hsl(var(--glow-secondary)/0.35)] blur-2xl opacity-60"
+                animate={{ scale: [1, 1.06, 1], opacity: [0.45, 0.7, 0.45] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              />
+              {/* Subtle rotating ring */}
+              <motion.div
+                className="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96 rounded-full p-1.5 bg-gradient-to-tr from-primary via-primary/50 to-[hsl(var(--glow-secondary))] shadow-[0_0_40px_hsl(var(--primary)/0.25)]"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="w-full h-full rounded-full overflow-hidden border-4 border-background bg-background">
+                  <img
+                    src={profilePhoto}
+                    alt={`${personalInfo.name} - Profile Photo`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
         </div>
 
