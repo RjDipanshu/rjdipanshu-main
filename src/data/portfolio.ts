@@ -24,6 +24,29 @@ export const aboutContent = {
     period: "Aug 2022 – Jun 2026",
     cgpa: "7.42",
   },
+  educationHistory: [
+    {
+      degree: "B.Tech in Computer Science and Information Technology",
+      institution: "Sagar Institute of Research and Technology (SIRT), Bhopal",
+      period: "Aug 2022 – Jun 2026",
+      scoreLabel: "CGPA",
+      score: "7.42",
+    },
+    {
+      degree: "Intermediate (Class XII)",
+      institution: "Manav Devi Dedicated Inter College, Palamu (JAC)",
+      period: "Mar 2020 – Jun 2022",
+      scoreLabel: "Percentage",
+      score: "85.6%",
+    },
+    {
+      degree: "Matriculation (Class X)",
+      institution: "Sacred Heart School, Chianki, Palamu (ICSE)",
+      period: "Mar 2019 – Mar 2020",
+      scoreLabel: "Percentage",
+      score: "70%",
+    },
+  ],
 };
 
 export const skills = {

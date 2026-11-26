@@ -24,6 +24,11 @@ describe("portfolio data integrity", () => {
   it("has updated summary and education details", () => {
     expect(aboutContent.summary.length).toBeGreaterThan(50);
     expect(aboutContent.education.cgpa).toBe("7.42");
+    expect(aboutContent.educationHistory).toHaveLength(3);
+    expect(aboutContent.educationHistory[1].degree).toContain("Class XII");
+    expect(aboutContent.educationHistory[1].score).toBe("85.6%");
+    expect(aboutContent.educationHistory[2].degree).toContain("Class X");
+    expect(aboutContent.educationHistory[2].score).toBe("70%");
     expect(aboutContent.highlights.length).toBeGreaterThanOrEqual(4);
   });
 

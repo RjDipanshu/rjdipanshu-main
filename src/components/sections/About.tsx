@@ -73,18 +73,27 @@ export const About = () => {
                     >
                       <GraduationCap size={24} />
                     </motion.div>
-                    <div>
-                      <h3 className="font-semibold text-bright mb-1">Education</h3>
-                      <p className="text-sm text-foreground font-medium">
-                        {aboutContent.education.degree}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {aboutContent.education.institution}
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        {aboutContent.education.period} • CGPA:{" "}
-                        <span className="text-primary">{aboutContent.education.cgpa}</span>
-                      </p>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-bright mb-3">Education</h3>
+                      <div className="space-y-3">
+                        {aboutContent.educationHistory.map((edu, index) => (
+                          <div
+                            key={edu.degree}
+                            className={index > 0 ? "pt-3 border-t border-white/10" : ""}
+                          >
+                            <p className="text-sm text-foreground font-medium">
+                              {edu.degree}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              {edu.institution}
+                            </p>
+                            <p className="text-sm text-muted-foreground">
+                              {edu.period} • {edu.scoreLabel}:{" "}
+                              <span className="text-primary">{edu.score}</span>
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </GlassCard>
